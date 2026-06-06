@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MetalAgent</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+</head>
+<body>
+  <header class="header">
+    <a href="index.html" class="header-logo">
+      <i class="ti ti-bolt"></i>
+      Metal<span>Agent</span>
+    </a>
+    <nav class="header-nav">
+      <a href="agent.html" class="nav-link"><i class="ti ti-tool"></i> Приёмщик</a>
+      <a href="director.html" class="nav-link"><i class="ti ti-crown"></i> Директор</a>
+      <a href="analytics.html" class="nav-link"><i class="ti ti-chart-bar"></i> Аналитика</a>
+    </nav>
+  </header>
+
+  <div class="page">
+    <div class="index-hero">
+      <div class="index-hero-title">Metal<span>Agent</span></div>
+      <div class="index-hero-sub">Система управления ломозаготовительным предприятием в Казахстане</div>
+    </div>
+
+    <div class="index-grid">
+      <a href="agent.html" class="index-card">
+        <div class="index-card-icon" style="background:var(--accent-light)">
+          <i class="ti ti-tool" style="color:var(--accent)"></i>
+        </div>
+        <div class="index-card-title">Приёмщик лома</div>
+        <div class="index-card-desc">Калькулятор выплат, журнал партий, ИИ-помощник по ГОСТ 2787-75 и прейскурант цен</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px">
+          <span class="badge badge-green">Калькулятор</span>
+          <span class="badge badge-blue">Журнал</span>
+          <span class="badge badge-amber">ИИ-помощник</span>
+        </div>
+      </a>
+
+      <a href="director.html" class="index-card">
+        <div class="index-card-icon" style="background:var(--info-light)">
+          <i class="ti ti-crown" style="color:var(--info)"></i>
+        </div>
+        <div class="index-card-title">Панель директора</div>
+        <div class="index-card-desc">KPI дня, контроль 4 направлений, уведомления, чек-лист задач и ИИ-советник</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px">
+          <span class="badge badge-blue">KPI</span>
+          <span class="badge badge-red">Безопасность</span>
+          <span class="badge badge-green">Задачи</span>
+        </div>
+      </a>
+
+      <a href="analytics.html" class="index-card">
+        <div class="index-card-icon" style="background:var(--warning-light)">
+          <i class="ti ti-chart-bar" style="color:var(--warning)"></i>
+        </div>
+        <div class="index-card-title">Аналитика продаж</div>
+        <div class="index-card-desc">Недельные отчёты, месячное сравнение, структура по классам лома, выполнение плана</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px">
+          <span class="badge badge-amber">Неделя</span>
+          <span class="badge badge-blue">Месяц</span>
+          <span class="badge badge-green">Структура</span>
+        </div>
+      </a>
+    </div>
+
+    <div style="text-align:center;margin-top:3rem;color:var(--text-hint);font-size:12px">
+      MetalAgent v1.0 · Данные хранятся локально в браузере · ГОСТ 2787-75
+    </div>
+  </div>
+</body>
+</html>

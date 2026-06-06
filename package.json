@@ -1,0 +1,10 @@
+{
+  "name": "metalagent",
+  "version": "1.0.0",
+  "description": "Система управления ломозаготовительным предприятием",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "keywords": ["металлолом", "казахстан", "ГОСТ"],
+  "license": "MIT"
+}

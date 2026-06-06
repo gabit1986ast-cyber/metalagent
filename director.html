@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Директор — MetalAgent</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+</head>
+<body>
+  <header class="header">
+    <a href="index.html" class="header-logo"><i class="ti ti-bolt"></i>Metal<span>Agent</span></a>
+    <nav class="header-nav">
+      <a href="agent.html" class="nav-link"><i class="ti ti-tool"></i> Приёмщик</a>
+      <a href="director.html" class="nav-link active"><i class="ti ti-crown"></i> Директор</a>
+      <a href="analytics.html" class="nav-link"><i class="ti ti-chart-bar"></i> Аналитика</a>
+    </nav>
+  </header>
+
+  <div class="page">
+    <div class="page-title">Панель директора</div>
+
+    <!-- KPI -->
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-label">Принято, т</div>
+        <div class="metric-value">24.7</div>
+        <div class="metric-sub metric-up">+8% к вчера</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Выручка, тыс ₸</div>
+        <div class="metric-value">1 340</div>
+        <div class="metric-sub metric-up">+12% к вчера</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Инциденты ТБ</div>
+        <div class="metric-value">0</div>
+        <div class="metric-sub" style="color:var(--accent)">чисто</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Эффективность</div>
+        <div class="metric-value">82%</div>
+        <div class="metric-sub metric-down">−3% от плана</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Партий на входе</div>
+        <div class="metric-value">14</div>
+        <div class="metric-sub metric-down">−2 к норме</div>
+      </div>
+    </div>
+
+    <!-- 4 направления -->
+    <div class="section-title mb-4">Направления контроля</div>
+    <div class="dir-grid mb-5">
+      <!-- Продажи -->
+      <div class="dir-card">
+        <div class="dir-card-header">
+          <div class="dir-icon" style="background:var(--info-light)">
+            <i class="ti ti-trending-up" style="color:var(--info)"></i>
+          </div>
+          <div>
+            <div class="dir-title">Продажи</div>
+            <div style="font-size:12px;color:var(--text-secondary)">Сбыт и клиенты</div>
+          </div>
+        </div>
+        <div class="dir-stat">
+          <div class="dir-stat-label"><span>План месяца</span><span style="color:var(--info);font-weight:600">68%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width:68%;background:#378ADD"></div></div>
+        </div>
+        <div class="dir-stat">
+          <div class="dir-stat-label"><span>Новые клиенты</span><span style="color:var(--info);font-weight:600">40%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width:40%;background:#378ADD"></div></div>
+        </div>
+      </div>
+
+      <!-- Техника безопасности -->
+      <div class="dir-card">
+        <div class="dir-card-header">
+          <div class="dir-icon" style="background:var(--danger-light)">
+            <i class="ti ti-shield-check" style="color:var(--danger)"></i>
+          </div>
+          <div>
+            <div class="dir-title">Техника безопасности</div>
+            <div style="font-size:12px;color:var(--text-secondary)">Инструктажи и СИЗ</div>
+          </div>
+        </div>
+        <div class="dir-stat">
+          <div class="dir-stat-label"><span>Инструктажи</span><span style="color:var(--danger);font-weight:600">90%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width:90%;background:#E24B4A"></div></div>
+        </div>
+        <div class="dir-stat">
+          <div class="dir-stat-label"><span>СИЗ обеспечение</span><span style="color:var(--danger);font-weight:600">75%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width:75%;background:#E24B4A"></div></div>
+        </div>
+      </div>
+
+      <!-- Рабочие места -->
+      <div class="dir-card">
+        <div class="dir-card-header">
+          <div class="dir-icon" style="background:var(--warning-light)">
+            <i class="ti ti-settings" style="color:var(--warning)"></i>
+          </div>
+          <div>
+            <div class="dir-title">Рабочие места</div>
+            <div style="font-size:12px;color:var(--text-secondary)">Оборудование и загрузка</div>
+          </div>
+        </div>
+        <div class="dir-stat">
+          <div class="dir-stat-label"><span>Загрузка весов</span><span style="color:var(--warning);font-weight:600">85%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width:85%;background:#EF9F27"></div></div>
+        </div>
+        <div class="dir-stat">
+          <div class="dir-stat-label"><span>Простой техники</span><span style="color:var(--warning);font-weight:600">15%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width:15%;background:#EF9F27"></div></div>
+        </div>
+      </div>
+
+      <!-- Персонал -->
+      <div class="dir-card">
+        <div class="dir-card-header">
+          <div class="dir-icon" style="background:var(--accent-light)">
+            <i class="ti ti-users" style="color:var(--accent)"></i>
+          </div>
+          <div>
+            <div class="dir-title">Персонал</div>
+            <div style="font-size:12px;color:var(--text-secondary)">Явка и задачи</div>
+          </div>
+        </div>
+        <div class="dir-stat">
+          <div class="dir-stat-label"><span>Явка</span><span style="color:var(--accent);font-weight:600">93%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width:93%;background:#1D9E75"></div></div>
+        </div>
+        <div class="dir-stat">
+          <div class="dir-stat-label"><span>Задачи закрыты</span><span style="color:var(--accent);font-weight:600">61%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width:61%;background:#1D9E75"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2 mb-5">
+      <!-- Уведомления -->
+      <div class="card">
+        <div class="section-title">Уведомления</div>
+        <div class="notif notif-red">
+          <div class="notif-dot"></div>
+          <div class="notif-text"><strong>Критический:</strong> Не пройден инструктаж ТБ у 2 приёмщиков — срок истёк вчера</div>
+        </div>
+        <div class="notif notif-amber">
+          <div class="notif-dot"></div>
+          <div class="notif-text"><strong>Важно:</strong> Запасы СИЗ ниже нормы — осталось на 4 дня</div>
+        </div>
+        <div class="notif notif-amber">
+          <div class="notif-dot"></div>
+          <div class="notif-text"><strong>Важно:</strong> Покупатель «МеталлТрейд» ожидает отгрузку — счёт не выставлен</div>
+        </div>
+        <div class="notif notif-green">
+          <div class="notif-dot"></div>
+          <div class="notif-text"><strong>Инфо:</strong> Технический осмотр кранового оборудования пройден успешно</div>
+        </div>
+      </div>
+
+      <!-- Чек-лист задач -->
+      <div class="card">
+        <div class="section-title">Задачи руководителя</div>
+        <div id="taskList"></div>
+      </div>
+    </div>
+
+    <!-- ИИ советник -->
+    <div class="card">
+      <div class="section-title">ИИ-советник директора</div>
+      <div class="quick-btns" id="dirQuickBtns">
+        <button class="quick-btn">Как увеличить объём продаж лома?</button>
+        <button class="quick-btn">KPI для руководителя ломозаготовки</button>
+        <button class="quick-btn">Чек-лист проверки ТБ на площадке</button>
+        <button class="quick-btn">Оптимизация рабочего места приёмщика</button>
+        <button class="quick-btn">Мотивация персонала на предприятии</button>
+      </div>
+      <div id="dirChatWrap">
+        <div class="chat-wrap">
+          <div class="chat-messages" id="dirMessages">
+            <div class="msg bot">Здравствуйте! Я ваш ИИ-советник по управлению ломозаготовительным предприятием. Готов помочь по вопросам продаж, безопасности, персонала и оптимизации процессов.</div>
+          </div>
+          <div class="chat-input-row">
+            <textarea class="chat-input" id="dirInput" placeholder="Задайте вопрос…"></textarea>
+            <button class="btn btn-primary" id="dirSend"><i class="ti ti-send"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="src/prices.js"></script>
+  <script src="src/storage.js"></script>
+  <script src="src/config.js" onerror="console.info('config.js not found — AI disabled')"></script>
+  <script src="src/ai.js"></script>
+  <script>
+    // Tasks
+    function renderTasks() {
+      const tasks = getTasks();
+      const list = document.getElementById('taskList');
+      list.innerHTML = tasks.map(t => {
+        const priorityColor = t.priority === 'срочно' ? 'badge-red' : t.priority === 'сегодня' ? 'badge-amber' : 'badge-blue';
+        return `<div class="task-item ${t.done ? 'done' : ''}" data-id="${t.id}" onclick="toggleTask(${t.id})">
+          <div class="task-check">${t.done ? '<i class="ti ti-check" style="font-size:11px;color:#fff"></i>' : ''}</div>
+          <div style="flex:1">
+            <div class="task-text">${t.text}</div>
+            <span class="badge ${priorityColor}" style="margin-top:4px">${t.priority}</span>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function toggleTask(id) {
+      const tasks = getTasks();
+      const t = tasks.find(x => x.id === id);
+      if (t) t.done = !t.done;
+      saveTasks(tasks);
+      renderTasks();
+    }
+
+    renderTasks();
+
+    // AI Director
+    const SYSTEM_DIR = `Ты — опытный бизнес-советник по управлению ломозаготовительным предприятием в Казахстане.
+
+Помогаешь директору по 4 направлениям:
+1. Продажи: сбыт лома металлозаводам, ценообразование, переговоры, новые клиенты
+2. Техника безопасности: законодательство РК, инструктажи, нормы СИЗ, опасные зоны
+3. Рабочие места: нормирование, снижение простоев, оптимизация потока лома
+4. Персонал: KPI приёмщиков, мотивация, контроль явки и задач
+
+Давай конкретные практичные советы с цифрами. Если нужен чек-лист — нумерованный список. Отвечай кратко, на русском языке.`;
+
+    const dirChatWrap = document.getElementById('dirChatWrap');
+    if (!isAiReady()) {
+      renderNoKey(dirChatWrap);
+    } else {
+      const chat = buildChat({
+        container: document.getElementById('dirMessages'),
+        inputEl: document.getElementById('dirInput'),
+        sendBtn: document.getElementById('dirSend'),
+        systemPrompt: SYSTEM_DIR,
+      });
+
+      document.querySelectorAll('#dirQuickBtns .quick-btn').forEach(btn => {
+        btn.addEventListener('click', () => chat.send(btn.textContent));
+      });
+    }
+  </script>
+</body>
+</html>

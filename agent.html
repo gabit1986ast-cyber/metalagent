@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Приёмщик — MetalAgent</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+</head>
+<body>
+  <header class="header">
+    <a href="index.html" class="header-logo"><i class="ti ti-bolt"></i>Metal<span>Agent</span></a>
+    <nav class="header-nav">
+      <a href="agent.html" class="nav-link active"><i class="ti ti-tool"></i> Приёмщик</a>
+      <a href="director.html" class="nav-link"><i class="ti ti-crown"></i> Директор</a>
+      <a href="analytics.html" class="nav-link"><i class="ti ti-chart-bar"></i> Аналитика</a>
+    </nav>
+  </header>
+
+  <div class="page">
+    <div class="page-title">Приёмщик лома</div>
+
+    <!-- Метрики дня -->
+    <div class="metrics-grid" id="metricsGrid">
+      <div class="metric-card">
+        <div class="metric-label">Принято сегодня</div>
+        <div class="metric-value" id="mTons">0.00</div>
+        <div class="metric-sub">тонн</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Выплачено</div>
+        <div class="metric-value" id="mRevenue">0</div>
+        <div class="metric-sub">тыс ₸</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Партий принято</div>
+        <div class="metric-value" id="mCount">0</div>
+        <div class="metric-sub">шт</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Средняя цена</div>
+        <div class="metric-value" id="mAvg">0</div>
+        <div class="metric-sub">₸/кг</div>
+      </div>
+    </div>
+
+    <!-- Табы -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="ai"><i class="ti ti-robot"></i> ИИ помощник</button>
+      <button class="tab-btn" data-tab="calc"><i class="ti ti-calculator"></i> Калькулятор</button>
+      <button class="tab-btn" data-tab="log"><i class="ti ti-clipboard-list"></i> Журнал</button>
+      <button class="tab-btn" data-tab="price"><i class="ti ti-list"></i> Прейскурант</button>
+    </div>
+
+    <!-- ИИ помощник -->
+    <div class="tab-panel active" id="tab-ai">
+      <div class="card">
+        <div class="section-title">Быстрые вопросы</div>
+        <div class="quick-btns" id="quickBtns">
+          <button class="quick-btn">Как определить класс лома по ГОСТу?</button>
+          <button class="quick-btn">Чем 3А отличается от 5А?</button>
+          <button class="quick-btn">Какой процент засора допустим для 3А?</button>
+          <button class="quick-btn">Документы при приёме от физлица?</button>
+          <button class="quick-btn">Что делать если в ломе есть цветной металл?</button>
+          <button class="quick-btn">Нормы влажности по классам</button>
+        </div>
+        <div id="agentChatWrap">
+          <div class="chat-wrap">
+            <div class="chat-messages" id="agentMessages">
+              <div class="msg bot">Привет! Я ИИ-помощник по приёму металлолома. Спрашивайте про классификацию ГОСТ, расчёты, документы — отвечу конкретно.</div>
+            </div>
+            <div class="chat-input-row">
+              <textarea class="chat-input" id="agentInput" placeholder="Введите вопрос…"></textarea>
+              <button class="btn btn-primary" id="agentSend"><i class="ti ti-send"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Калькулятор -->
+    <div class="tab-panel" id="tab-calc">
+      <div class="grid-2">
+        <div class="card">
+          <div class="section-title">Параметры партии</div>
+          <div class="form-group">
+            <label class="form-label">Класс лома</label>
+            <select class="form-select" id="calcClass"></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Масса брутто, кг</label>
+            <input type="number" class="form-input" id="calcBrutto" placeholder="1000" min="0">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Засорённость, %</label>
+            <input type="number" class="form-input" id="calcDirt" placeholder="0" min="0" max="100" value="0">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Влажность, %</label>
+            <input type="number" class="form-input" id="calcWet" placeholder="0" min="0" max="100" value="0">
+          </div>
+          <button class="btn btn-primary" style="width:100%" onclick="calcRun()">
+            <i class="ti ti-calculator"></i> Рассчитать
+          </button>
+
+          <div class="calc-result" id="calcResult" style="display:none">
+            <div class="calc-result-title">Результат расчёта</div>
+            <div class="calc-result-main" id="calcSum"></div>
+            <div class="calc-result-sub" id="calcNetto"></div>
+            <div class="calc-result-sub" id="calcPriceInfo"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">Справка по классам</div>
+          <div id="priceRefCalc"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Журнал -->
+    <div class="tab-panel" id="tab-log">
+      <div class="card mb-4">
+        <div class="section-title">Добавить партию</div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Поставщик</label>
+            <input type="text" class="form-input" id="logSupplier" placeholder="Иванов И.И.">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Класс лома</label>
+            <select class="form-select" id="logClass"></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Масса брутто, кг</label>
+            <input type="number" class="form-input" id="logBrutto" placeholder="500" min="0">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Засорённость, %</label>
+            <input type="number" class="form-input" id="logDirt" placeholder="0" min="0" max="100" value="0">
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="logAdd()"><i class="ti ti-check"></i> Принять партию</button>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Журнал партий</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Поставщик</th>
+                <th>Класс</th>
+                <th>Нетто, кг</th>
+                <th>Сумма, ₸</th>
+                <th>Статус</th>
+                <th>Дата</th>
+              </tr>
+            </thead>
+            <tbody id="logTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Прейскурант -->
+    <div class="tab-panel" id="tab-price">
+      <div class="card">
+        <div class="section-title">Прейскурант цен — ГОСТ 2787-75</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Класс</th>
+                <th>Описание</th>
+                <th>Цена, ₸/кг</th>
+                <th>Макс. засор</th>
+              </tr>
+            </thead>
+            <tbody id="priceTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="src/prices.js"></script>
+  <script src="src/storage.js"></script>
+  <script src="src/config.js" onerror="console.info('config.js not found — AI disabled')"></script>
+  <script src="src/ai.js"></script>
+  <script>
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Populate selects
+    function populateSelect(id) {
+      const sel = document.getElementById(id);
+      PRICES.forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = p.id;
+        opt.textContent = `${p.label} — ${p.desc} (${p.price} ₸/кг)`;
+        sel.appendChild(opt);
+      });
+    }
+    populateSelect('calcClass');
+    populateSelect('logClass');
+
+    // Price table
+    const priceTable = document.getElementById('priceTable');
+    PRICES.forEach(p => {
+      priceTable.innerHTML += `<tr>
+        <td><strong>${p.label}</strong></td>
+        <td>${p.desc}</td>
+        <td><strong>${p.price}</strong></td>
+        <td>${p.maxDirt}%</td>
+      </tr>`;
+    });
+
+    // Price ref in calc tab
+    const priceRefCalc = document.getElementById('priceRefCalc');
+    PRICES.forEach(p => {
+      priceRefCalc.innerHTML += `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:0.5px solid var(--border)">
+        <div>
+          <span style="font-weight:600">${p.label}</span>
+          <span style="font-size:12px;color:var(--text-secondary);margin-left:8px">${p.desc}</span>
+        </div>
+        <div style="text-align:right">
+          <div style="font-weight:600">${p.price} ₸/кг</div>
+          <div style="font-size:11px;color:var(--text-hint)">засор ≤${p.maxDirt}%</div>
+        </div>
+      </div>`;
+    });
+
+    // Calculator
+    function calcRun() {
+      const classId = document.getElementById('calcClass').value;
+      const brutto = parseFloat(document.getElementById('calcBrutto').value) || 0;
+      const dirt = parseFloat(document.getElementById('calcDirt').value) || 0;
+      const wet = parseFloat(document.getElementById('calcWet').value) || 0;
+      const p = getPriceById(classId);
+      if (!p || brutto <= 0) return;
+      const netto = brutto * (1 - dirt / 100) * (1 - wet / 100);
+      const sum = Math.round(netto * p.price);
+      document.getElementById('calcSum').textContent = sum.toLocaleString('ru-RU') + ' ₸';
+      document.getElementById('calcNetto').textContent = 'Масса нетто: ' + Math.round(netto) + ' кг';
+      document.getElementById('calcPriceInfo').textContent = 'Цена: ' + p.price + ' ₸/кг · Класс ' + p.label;
+      document.getElementById('calcResult').style.display = 'block';
+    }
+
+    // Log
+    function logAdd() {
+      const supplier = document.getElementById('logSupplier').value.trim() || 'Не указан';
+      const classId = document.getElementById('logClass').value;
+      const brutto = parseFloat(document.getElementById('logBrutto').value) || 0;
+      const dirt = parseFloat(document.getElementById('logDirt').value) || 0;
+      if (brutto <= 0) { alert('Укажите массу брутто'); return; }
+      const p = getPriceById(classId);
+      const netto = Math.round(brutto * (1 - dirt / 100));
+      const sum = Math.round(netto * p.price);
+      const statuses = ['Принято', 'Принято', 'Принято', 'Ожидает', 'Проверка'];
+      addLog({ supplier, classId, classLabel: p.label, brutto: Math.round(brutto), netto, sum, price: p.price, dirt, status: 'Принято' });
+      document.getElementById('logSupplier').value = '';
+      document.getElementById('logBrutto').value = '';
+      document.getElementById('logDirt').value = '0';
+      renderLog();
+      updateMetrics();
+    }
+
+    function statusBadge(s) {
+      if (s === 'Принято') return '<span class="badge badge-green">Принято</span>';
+      if (s === 'Ожидает') return '<span class="badge badge-amber">Ожидает</span>';
+      return '<span class="badge badge-red">Проверка</span>';
+    }
+
+    function renderLog() {
+      const logs = getLogs();
+      const tbody = document.getElementById('logTable');
+      if (logs.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-hint);padding:2rem">Партий пока нет</td></tr>';
+        return;
+      }
+      tbody.innerHTML = logs.map(l => `<tr>
+        <td>${l.supplier}</td>
+        <td><strong>${l.classLabel}</strong></td>
+        <td>${l.netto.toLocaleString('ru-RU')}</td>
+        <td>${l.sum.toLocaleString('ru-RU')}</td>
+        <td>${statusBadge(l.status)}</td>
+        <td style="color:var(--text-hint)">${l.date}</td>
+      </tr>`).join('');
+    }
+
+    function updateMetrics() {
+      const s = getTodayStats();
+      document.getElementById('mTons').textContent = s.tons;
+      document.getElementById('mRevenue').textContent = s.revenue;
+      document.getElementById('mCount').textContent = s.count;
+      document.getElementById('mAvg').textContent = s.avgPrice;
+    }
+
+    renderLog();
+    updateMetrics();
+
+    // AI Chat
+    const SYSTEM_AGENT = `Ты — профессиональный ИИ-агент для предприятия по приёму и переработке чёрного металлолома в Казахстане.
+
+Ты знаешь:
+— ГОСТ 2787-75: классы 3А (65₸/кг, засор≤2%), 5А (55₸/кг, ≤3%), 5Б (48₸/кг, ≤5%), 12А-чугун (38₸/кг, ≤2%), 17А-стружка (30₸/кг, ≤10%), 20А (58₸/кг, ≤2%)
+— Расчёт нетто: брутто × (1 − засор%) × (1 − влажность%)
+— Порядок приёма и документирования от физлиц и юрлиц
+— Требования техники безопасности на площадке
+— Законодательство Казахстана по обороту металлолома
+
+Отвечай кратко, конкретно, по-русски. Используй цифры и факты.`;
+
+    const chatWrap = document.getElementById('agentChatWrap');
+    if (!isAiReady()) {
+      renderNoKey(chatWrap);
+    } else {
+      const chat = buildChat({
+        container: document.getElementById('agentMessages'),
+        inputEl: document.getElementById('agentInput'),
+        sendBtn: document.getElementById('agentSend'),
+        systemPrompt: SYSTEM_AGENT,
+      });
+
+      document.querySelectorAll('#quickBtns .quick-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelector('.tab-btn[data-tab="ai"]').click();
+          chat.send(btn.textContent);
+        });
+      });
+    }
+  </script>
+</body>
+</html>

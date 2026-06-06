@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Аналитика — MetalAgent</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="header">
+    <a href="index.html" class="header-logo"><i class="ti ti-bolt"></i>Metal<span>Agent</span></a>
+    <nav class="header-nav">
+      <a href="agent.html" class="nav-link"><i class="ti ti-tool"></i> Приёмщик</a>
+      <a href="director.html" class="nav-link"><i class="ti ti-crown"></i> Директор</a>
+      <a href="analytics.html" class="nav-link active"><i class="ti ti-chart-bar"></i> Аналитика</a>
+    </nav>
+  </header>
+
+  <div class="page">
+    <div class="page-title">Аналитика продаж</div>
+
+    <!-- Метрики недели -->
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-label">Принято за неделю</div>
+        <div class="metric-value">127.4 т</div>
+        <div class="metric-sub metric-up">+11% к прошлой неделе</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Выручка недели</div>
+        <div class="metric-value">7 820</div>
+        <div class="metric-sub metric-up">+9% · тыс ₸</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Лучший класс</div>
+        <div class="metric-value">3А</div>
+        <div class="metric-sub" style="color:var(--accent)">41% объёма</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Выполнение плана</div>
+        <div class="metric-value">78%</div>
+        <div class="metric-sub metric-down">отставание</div>
+      </div>
+    </div>
+
+    <!-- Табы -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="weekly"><i class="ti ti-calendar-week"></i> Недельный отчёт</button>
+      <button class="tab-btn" data-tab="monthly"><i class="ti ti-calendar-month"></i> Месячное сравнение</button>
+      <button class="tab-btn" data-tab="struct"><i class="ti ti-chart-pie"></i> Структура %</button>
+    </div>
+
+    <!-- Недельный отчёт -->
+    <div class="tab-panel active" id="tab-weekly">
+      <div class="card mb-4">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <div class="section-title" style="margin:0">Продажи по дням текущей недели</div>
+          <div class="chart-legend">
+            <div class="legend-item"><div class="legend-dot" style="background:#1D9E75"></div>Тоннаж (т)</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#378ADD"></div>Выручка (тыс ₸)</div>
+          </div>
+        </div>
+        <div style="position:relative;width:100%;height:280px">
+          <canvas id="weekChart" role="img" aria-label="График продаж по дням недели"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+          <div class="section-title" style="margin:0">Детализация по классам</div>
+          <select class="form-select" id="weekSelect" style="width:auto;min-width:120px">
+            <option value="23">Нед 23</option>
+            <option value="22">Нед 22</option>
+            <option value="21">Нед 21</option>
+            <option value="20">Нед 20</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Класс</th>
+                <th>Тонн</th>
+                <th>Сумма, ₸</th>
+                <th style="min-width:140px">Доля</th>
+              </tr>
+            </thead>
+            <tbody id="weekTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Месячное сравнение -->
+    <div class="tab-panel" id="tab-monthly">
+      <div class="card mb-4">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <div class="section-title" style="margin:0">Динамика 6 месяцев</div>
+          <div class="chart-legend">
+            <div class="legend-item"><div class="legend-dot" style="background:#1D9E75"></div>Факт (т)</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#378ADD"></div>Выручка (млн ₸)</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#EF9F27;width:16px;height:3px;border-radius:0"></div>План (т)</div>
+          </div>
+        </div>
+        <div style="position:relative;width:100%;height:280px">
+          <canvas id="monthChart" role="img" aria-label="График динамики по месяцам"></canvas>
+        </div>
+      </div>
+
+      <div class="card mb-4">
+        <div class="section-title">Выполнение плана по месяцам</div>
+        <div class="gauge-grid" id="gaugeGrid"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Сравнение двух месяцев</div>
+        <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap">
+          <div class="form-group" style="margin:0;flex:1;min-width:120px">
+            <label class="form-label">Месяц 1</label>
+            <select class="form-select" id="cmp1">
+              <option value="0">Январь</option>
+              <option value="1">Февраль</option>
+              <option value="2">Март</option>
+              <option value="3">Апрель</option>
+              <option value="4">Май</option>
+              <option value="5" selected>Июнь</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin:0;flex:1;min-width:120px">
+            <label class="form-label">Месяц 2</label>
+            <select class="form-select" id="cmp2">
+              <option value="0">Январь</option>
+              <option value="1">Февраль</option>
+              <option value="2">Март</option>
+              <option value="3">Апрель</option>
+              <option value="4" selected>Май</option>
+              <option value="5">Июнь</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" onclick="runCompare()"><i class="ti ti-arrows-exchange"></i> Сравнить</button>
+        </div>
+        <div id="compareResult" style="margin-top:1rem"></div>
+      </div>
+    </div>
+
+    <!-- Структура % -->
+    <div class="tab-panel" id="tab-struct">
+      <div class="card mb-4">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+          <div class="section-title" style="margin:0">Структура по классам лома</div>
+          <select class="form-select" id="structMonth" style="width:auto;min-width:130px">
+            <option value="0">Январь</option>
+            <option value="1">Февраль</option>
+            <option value="2">Март</option>
+            <option value="3">Апрель</option>
+            <option value="4">Май</option>
+            <option value="5" selected>Июнь</option>
+          </select>
+        </div>
+        <div class="donut-wrap">
+          <div style="position:relative;width:220px;height:220px;flex-shrink:0">
+            <canvas id="donutChart" role="img" aria-label="Круговая диаграмма структуры по классам"></canvas>
+          </div>
+          <div class="donut-legend" id="donutLegend"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+          <div class="section-title" style="margin:0">% выполнения плана по классам</div>
+          <select class="form-select" id="hbarMonth" style="width:auto;min-width:130px">
+            <option value="0">Январь</option>
+            <option value="1">Февраль</option>
+            <option value="2">Март</option>
+            <option value="3">Апрель</option>
+            <option value="4">Май</option>
+            <option value="5" selected>Июнь</option>
+          </select>
+        </div>
+        <div style="position:relative;width:100%;height:284px">
+          <canvas id="hbarChart" role="img" aria-label="Горизонтальный бар-чарт выполнения плана по классам"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="src/prices.js"></script>
+  <script src="src/storage.js"></script>
+  <script>
+    // ── DATA ──────────────────────────────────────────────────────────────────
+
+    const WEEK_DAYS = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт'];
+    const WEEK_TONS = { 23: [22.1,18.4,25.0,19.8,24.3], 22: [20.0,17.2,22.5,18.1,21.8], 21: [19.4,16.0,21.0,17.5,20.2], 20: [18.0,15.5,19.8,16.2,19.0] };
+    const WEEK_REV  = { 23: [13.8,11.4,15.8,12.2,15.2], 22: [12.5,10.8,14.1,11.4,13.8], 21: [12.1,10.0,13.2,11.0,12.7], 20: [11.3,9.7,12.4,10.2,11.9] };
+    const WEEK_CLASS = {
+      23: [{cls:'3А',tons:52.3,sum:3400000},{cls:'5А',tons:30.8,sum:1694000},{cls:'5Б',tons:19.1,sum:917000},{cls:'12А',tons:15.3,sum:581000},{cls:'17А',tons:9.9,sum:297000}],
+      22: [{cls:'3А',tons:48.0,sum:3120000},{cls:'5А',tons:28.5,sum:1567000},{cls:'5Б',tons:17.4,sum:835000},{cls:'12А',tons:13.8,sum:524000},{cls:'17А',tons:8.5,sum:255000}],
+      21: [{cls:'3А',tons:45.2,sum:2938000},{cls:'5А',tons:26.0,sum:1430000},{cls:'5Б',tons:16.0,sum:768000},{cls:'12А',tons:12.5,sum:475000},{cls:'17А',tons:8.0,sum:240000}],
+      20: [{cls:'3А',tons:42.0,sum:2730000},{cls:'5А',tons:24.8,sum:1364000},{cls:'5Б',tons:15.0,sum:720000},{cls:'12А',tons:11.5,sum:437000},{cls:'17А',tons:7.5,sum:225000}],
+    };
+
+    const MONTHS = ['Январь','Февраль','Март','Апрель','Май','Июнь'];
+    const MON_FACT = [310,275,390,420,480,520];
+    const MON_REV  = [19.2,17.1,24.3,26.8,30.2,32.8];
+    const MON_PLAN = [350,350,400,430,500,550];
+
+    const CLASS_COLORS = ['#1D9E75','#378ADD','#EF9F27','#D85A30','#7F77DD'];
+    const CLASS_LABELS = ['3А','5А','5Б','12А','17А'];
+
+    const STRUCT_DATA = {
+      0:[41,24,15,12,8], 1:[38,26,17,11,8], 2:[43,22,14,13,8],
+      3:[40,25,16,11,8], 4:[39,24,17,12,8], 5:[41,23,16,12,8],
+    };
+
+    const HBAR_DATA = {
+      0:[85,72,60,88,55], 1:[88,78,65,82,60], 2:[92,80,68,90,62],
+      3:[87,75,63,85,58], 4:[90,82,70,88,63], 5:[78,68,55,80,52],
+    };
+
+    // ── TABS ─────────────────────────────────────────────────────────────────
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // ── WEEK CHART ────────────────────────────────────────────────────────────
+
+    let weekChart = null;
+    function drawWeekChart(wk) {
+      if (weekChart) weekChart.destroy();
+      weekChart = new Chart(document.getElementById('weekChart'), {
+        data: {
+          labels: WEEK_DAYS,
+          datasets: [
+            {
+              type: 'bar',
+              label: 'Тоннаж',
+              data: WEEK_TONS[wk],
+              backgroundColor: '#1D9E7580',
+              borderColor: '#1D9E75',
+              borderWidth: 1,
+              yAxisID: 'yLeft',
+            },
+            {
+              type: 'line',
+              label: 'Выручка',
+              data: WEEK_REV[wk],
+              borderColor: '#378ADD',
+              borderDash: [5,3],
+              pointBackgroundColor: '#378ADD',
+              tension: 0.3,
+              yAxisID: 'yRight',
+              fill: false,
+            },
+          ],
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { autoSkip: false, maxRotation: 0 } },
+            yLeft: { position: 'left', title: { display: true, text: 'т' } },
+            yRight: { position: 'right', title: { display: true, text: 'тыс ₸' }, grid: { drawOnChartArea: false } },
+          },
+        },
+      });
+    }
+
+    function drawWeekTable(wk) {
+      const rows = WEEK_CLASS[wk];
+      const total = rows.reduce((s, r) => s + r.tons, 0);
+      document.getElementById('weekTable').innerHTML = rows.map(r => {
+        const pct = Math.round(r.tons / total * 100);
+        return `<tr>
+          <td><strong>${r.cls}</strong></td>
+          <td>${r.tons.toFixed(1)}</td>
+          <td>${r.sum.toLocaleString('ru-RU')}</td>
+          <td>
+            <div style="display:flex;align-items:center;gap:8px">
+              <div class="progress-track" style="flex:1"><div class="progress-fill" style="width:${pct}%"></div></div>
+              <span style="font-size:12px;font-weight:600;min-width:28px">${pct}%</span>
+            </div>
+          </td>
+        </tr>`;
+      }).join('');
+    }
+
+    drawWeekChart('23');
+    drawWeekTable('23');
+
+    document.getElementById('weekSelect').addEventListener('change', e => {
+      drawWeekChart(e.target.value);
+      drawWeekTable(e.target.value);
+    });
+
+    // ── MONTH CHART ───────────────────────────────────────────────────────────
+
+    let monthChart = null;
+    function drawMonthChart() {
+      if (monthChart) monthChart.destroy();
+      monthChart = new Chart(document.getElementById('monthChart'), {
+        data: {
+          labels: MONTHS,
+          datasets: [
+            {
+              type: 'bar',
+              label: 'Факт',
+              data: MON_FACT,
+              backgroundColor: '#1D9E7580',
+              borderColor: '#1D9E75',
+              borderWidth: 1,
+              yAxisID: 'yLeft',
+            },
+            {
+              type: 'line',
+              label: 'Выручка',
+              data: MON_REV,
+              borderColor: '#378ADD',
+              borderDash: [5,3],
+              pointBackgroundColor: '#378ADD',
+              tension: 0.3,
+              yAxisID: 'yRight',
+              fill: false,
+            },
+            {
+              type: 'line',
+              label: 'План',
+              data: MON_PLAN,
+              borderColor: '#EF9F27',
+              borderDash: [3,3],
+              pointStyle: false,
+              tension: 0,
+              yAxisID: 'yLeft',
+              fill: false,
+            },
+          ],
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { autoSkip: false, maxRotation: 0 } },
+            yLeft: { position: 'left', title: { display: true, text: 'т' } },
+            yRight: { position: 'right', title: { display: true, text: 'млн ₸' }, grid: { drawOnChartArea: false } },
+          },
+        },
+      });
+    }
+
+    function drawGauges() {
+      const grid = document.getElementById('gaugeGrid');
+      grid.innerHTML = MONTHS.map((m, i) => {
+        const pct = Math.min(Math.round(MON_FACT[i] / MON_PLAN[i] * 100), 100);
+        const color = pct >= 100 ? '#1D9E75' : pct >= 80 ? '#EF9F27' : '#E24B4A';
+        const prevPct = i > 0 ? Math.round(MON_FACT[i-1] / MON_PLAN[i-1] * 100) : null;
+        const delta = prevPct !== null ? pct - prevPct : null;
+        const deltaHtml = delta !== null
+          ? `<div class="gauge-change" style="color:${delta >= 0 ? '#1D9E75' : '#E24B4A'}">${delta >= 0 ? '+' : ''}${delta}% к пред. месяцу</div>`
+          : '';
+        return `<div class="gauge-card">
+          <div class="gauge-month">${m}</div>
+          <div class="gauge-pct" style="color:${color}">${pct}%</div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%;background:${color}"></div></div>
+          <div class="gauge-sub">${MON_FACT[i]}т / план ${MON_PLAN[i]}т</div>
+          ${deltaHtml}
+        </div>`;
+      }).join('');
+    }
+
+    function runCompare() {
+      const i1 = parseInt(document.getElementById('cmp1').value);
+      const i2 = parseInt(document.getElementById('cmp2').value);
+      const maxT = Math.max(MON_FACT[i1], MON_FACT[i2]);
+      const maxR = Math.max(MON_REV[i1], MON_REV[i2]);
+      const dT = ((MON_FACT[i2] - MON_FACT[i1]) / MON_FACT[i1] * 100).toFixed(1);
+      const dR = ((MON_REV[i2] - MON_REV[i1]) / MON_REV[i1] * 100).toFixed(1);
+
+      function col(diff) { return parseFloat(diff) >= 0 ? '#1D9E75' : '#E24B4A'; }
+
+      document.getElementById('compareResult').innerHTML = `
+        <div class="compare-row">
+          <div class="compare-col">
+            <div class="compare-month">${MONTHS[i1]}</div>
+            <div class="compare-val">${MON_FACT[i1]} т</div>
+            <div class="compare-sub">тоннаж</div>
+            <div class="progress-track" style="margin-top:6px"><div class="progress-fill" style="width:${Math.round(MON_FACT[i1]/maxT*100)}%"></div></div>
+            <div class="compare-val" style="margin-top:8px">${MON_REV[i1]} млн ₸</div>
+            <div class="compare-sub">выручка</div>
+            <div class="progress-track" style="margin-top:6px"><div class="progress-fill" style="width:${Math.round(MON_REV[i1]/maxR*100)}%;background:#378ADD"></div></div>
+          </div>
+          <div class="compare-col">
+            <div class="compare-month">${MONTHS[i2]}</div>
+            <div class="compare-val">${MON_FACT[i2]} т <span class="compare-pct" style="color:${col(dT)}">${parseFloat(dT)>=0?'+':''}${dT}%</span></div>
+            <div class="compare-sub">тоннаж</div>
+            <div class="progress-track" style="margin-top:6px"><div class="progress-fill" style="width:${Math.round(MON_FACT[i2]/maxT*100)}%"></div></div>
+            <div class="compare-val" style="margin-top:8px">${MON_REV[i2]} млн ₸ <span class="compare-pct" style="color:${col(dR)}">${parseFloat(dR)>=0?'+':''}${dR}%</span></div>
+            <div class="compare-sub">выручка</div>
+            <div class="progress-track" style="margin-top:6px"><div class="progress-fill" style="width:${Math.round(MON_REV[i2]/maxR*100)}%;background:#378ADD"></div></div>
+          </div>
+        </div>`;
+    }
+
+    drawMonthChart();
+    drawGauges();
+    runCompare();
+
+    // ── DONUT CHART ───────────────────────────────────────────────────────────
+
+    let donutChart = null;
+    function drawDonut(mi) {
+      if (donutChart) donutChart.destroy();
+      const data = STRUCT_DATA[mi];
+      const totalTons = MON_FACT[mi];
+      donutChart = new Chart(document.getElementById('donutChart'), {
+        type: 'doughnut',
+        data: {
+          labels: CLASS_LABELS,
+          datasets: [{ data, backgroundColor: CLASS_COLORS, borderWidth: 2, borderColor: '#00000010' }],
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          cutout: '62%',
+        },
+      });
+
+      document.getElementById('donutLegend').innerHTML = CLASS_LABELS.map((cls, i) => `
+        <div class="donut-legend-item">
+          <div class="donut-legend-left">
+            <div class="donut-legend-sq" style="background:${CLASS_COLORS[i]}"></div>
+            <span>${cls}</span>
+            <span class="donut-legend-tons">${Math.round(totalTons * data[i] / 100)} т</span>
+          </div>
+          <span class="donut-legend-pct">${data[i]}%</span>
+        </div>`).join('');
+    }
+
+    document.getElementById('structMonth').addEventListener('change', e => {
+      drawDonut(parseInt(e.target.value));
+      drawHbar(parseInt(e.target.value));
+      document.getElementById('hbarMonth').value = e.target.value;
+    });
+
+    // ── HBAR CHART ────────────────────────────────────────────────────────────
+
+    let hbarChart = null;
+    function drawHbar(mi) {
+      if (hbarChart) hbarChart.destroy();
+      const data = HBAR_DATA[mi];
+      const colors = data.map(v => v >= 90 ? '#1D9E75' : v >= 75 ? '#EF9F27' : '#E24B4A');
+      hbarChart = new Chart(document.getElementById('hbarChart'), {
+        type: 'bar',
+        data: {
+          labels: CLASS_LABELS,
+          datasets: [{
+            data,
+            backgroundColor: colors,
+            borderRadius: 4,
+          }],
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { min: 0, max: 100, ticks: { callback: v => v + '%' } },
+            y: { ticks: { autoSkip: false } },
+          },
+        },
+      });
+    }
+
+    document.getElementById('hbarMonth').addEventListener('change', e => {
+      drawHbar(parseInt(e.target.value));
+      drawDonut(parseInt(e.target.value));
+      document.getElementById('structMonth').value = e.target.value;
+    });
+
+    drawDonut(5);
+    drawHbar(5);
+  </script>
+</body>
+</html>
